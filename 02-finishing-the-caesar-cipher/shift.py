@@ -23,7 +23,7 @@ print("Ciphertext: ", ciphertext)
 plaintext: str = ""        
 
 #Decription loop
-for character in message:
+for character in ciphertext:
     if "A" <= character <= "Z":
         shifted: int = ord(character) - key
         if shifted < ord("A"):
