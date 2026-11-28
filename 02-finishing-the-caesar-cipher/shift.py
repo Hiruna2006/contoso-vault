@@ -1,5 +1,3 @@
-# output: "print"
-# input: "input" (default: string)
 ALPHABET_SIZE = 26
 
 message: str = input("Message: ")
@@ -8,13 +6,18 @@ key: int = int(input("Key: "))
 
 ciphertext: str = ""
 
-#Encription loop
+# Encription loop
 for character in message:
     if "A" <= character <= "Z":
         shifted: int = ord(character) + key
         if shifted > ord("Z"):
             shifted -= ALPHABET_SIZE
         ciphertext += chr(shifted)
+    elif "a" <= character <= "z":
+        shifted: int = ord(character) + key
+        if shifted > ord("z"):
+            shifted -= ALPHABET_SIZE
+        ciphertext += chr(shifted)    
     else:
         ciphertext += character
         
@@ -22,11 +25,16 @@ print("Ciphertext: ", ciphertext)
 
 plaintext: str = ""        
 
-#Decription loop
+# Decryption loop
 for character in ciphertext:
     if "A" <= character <= "Z":
         shifted: int = ord(character) - key
         if shifted < ord("A"):
+            shifted += ALPHABET_SIZE
+        plaintext += chr(shifted)
+    elif "a" <= character <= "z":
+        shifted: int = ord(character) - key
+        if shifted < ord("a"):
             shifted += ALPHABET_SIZE
         plaintext += chr(shifted)
     else:
