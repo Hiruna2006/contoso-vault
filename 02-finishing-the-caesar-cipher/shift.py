@@ -8,12 +8,12 @@ ciphertext: str = ""
 
 # Encription loop
 for character in message:
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z": # Uppercase Encription
         shifted: int = ord(character) + key
         if shifted > ord("Z"):
             shifted -= ALPHABET_SIZE
         ciphertext += chr(shifted)
-    elif "a" <= character <= "z":
+    elif "a" <= character <= "z": # Lowercase Encription
         shifted: int = ord(character) + key
         if shifted > ord("z"):
             shifted -= ALPHABET_SIZE
@@ -21,18 +21,18 @@ for character in message:
     else:
         ciphertext += character
         
-print("Ciphertext: ", ciphertext)
+print("Ciphertext: ",ciphertext)
 
 plaintext: str = ""        
 
 # Decryption loop
 for character in ciphertext:
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z": # Uppercase Decryption
         shifted: int = ord(character) - key
         if shifted < ord("A"):
             shifted += ALPHABET_SIZE
         plaintext += chr(shifted)
-    elif "a" <= character <= "z":
+    elif "a" <= character <= "z": # Lowercase Decryption
         shifted: int = ord(character) - key
         if shifted < ord("a"):
             shifted += ALPHABET_SIZE
@@ -40,7 +40,7 @@ for character in ciphertext:
     else:
         plaintext += character
         
-print("Plaintext: ", plaintext)
+print("Plaintext: ",plaintext)
 
 # Check if the decrypted text matches the original message
 assert message == plaintext, "The encryption-decryption loop doesn't close."
