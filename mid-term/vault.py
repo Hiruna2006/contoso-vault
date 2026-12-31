@@ -1,6 +1,5 @@
 from caesar import decrypt, encrypt
 
-
 def create_document(
     documents: list[dict],
     title: str,
@@ -17,6 +16,15 @@ def create_document(
 
     return document
 
+def check_key(document: dict, key: int) -> bool:
+    check: str = decrypt(document["check"], key)
+    return check == "CONTOSO-VAULT"
+
+def find_document(documents: list[dict], document_id: int) -> dict | None:
+    for document in documents:
+        if document["id"] == document_id:
+            return document
+    return None
 
 if __name__ == "__main__":
     documents: list[dict] = []
@@ -31,7 +39,11 @@ if __name__ == "__main__":
         if choice == "1":
             title: str = input("Title: ")
             body: str = input("Body: ")
-            key: int = int(input("Key: "))
+            while True:
+                key: int = int(input("Key: "))
+                if 1 <= key <= 25:
+                    break
+                print("Key must be from 1 to 25.")
             document: dict = create_document(documents, title, body, key)
             number: int = document["id"]
             print(f"Saved document {number}.")
@@ -43,8 +55,28 @@ if __name__ == "__main__":
                     number = document["id"]
                     title = document["title"]
                     print(f"{number}. {title}")
+        elif choice == "3":
+            number: int = int(input("Document number: "))
+            document: dict | None = find_document(documents, number)
+            if document is None:
+                print("No such document")
+            else:
+                for tries in range(3):
+                    key: int = int(input("Key: "))
+                    if check_key(document, key):
+                        body: str = decrypt(document["body"], key)
+                        print(f"Body: {body}")
+                        break
+                    print("Wrong key.")
+                else:
+                    print("Too many attempts.")
         elif choice == "4":
             print("Goodbye.")
             break
         else:
             print("Invalid choice.")
+
+
+
+
+ 
